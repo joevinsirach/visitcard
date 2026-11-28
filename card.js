@@ -53,6 +53,20 @@
         `translate(${rand(-12, 12)}vmax, ${rand(-10, 10)}vmax) rotate(${rand(-30, 30)}deg) scale(${rand(.92, 1.08)})`;
       setTimeout(() => drift(arc), duration * 1000);
     };
-    document.querySelectorAll(".holo__arc").forEach((arc) => requestAnimationFrame(() => drift(arc)));
+    const arcs = [...document.querySelectorAll(".holo__arc")];
+    arcs.forEach((arc) => requestAnimationFrame(() => drift(arc)));
+
+    const SPEEDS = [0.35, 0.6];
+    let frame = 0;
+    const parallax = () => {
+      frame = 0;
+      const y = window.scrollY;
+      arcs.forEach((arc, i) => {
+        arc.style.translate = `0 ${-y * SPEEDS[i]}px`;
+        arc.style.rotate = `${y * 0.04 * (i ? -1 : 1)}deg`;
+      });
+    };
+    window.addEventListener("scroll", () => { frame ||= requestAnimationFrame(parallax); }, { passive: true });
+    parallax();
   }
 })();
