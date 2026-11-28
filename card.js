@@ -43,4 +43,16 @@
       navigator.share({ title: `${p.name} · ${p.company}`, url: location.href }).catch(() => {})
     );
   }
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const drift = (arc) => {
+      const duration = rand(30, 50);
+      arc.style.transitionDuration = `${duration}s`;
+      arc.style.transform =
+        `translate(${rand(-12, 12)}vmax, ${rand(-10, 10)}vmax) rotate(${rand(-30, 30)}deg) scale(${rand(.92, 1.08)})`;
+      setTimeout(() => drift(arc), duration * 1000);
+    };
+    document.querySelectorAll(".holo__arc").forEach((arc) => requestAnimationFrame(() => drift(arc)));
+  }
 })();

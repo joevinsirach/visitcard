@@ -39,6 +39,8 @@ body {
   filter: blur(22px) saturate(1.15);
   opacity: .85;
   animation: shimmer 18s linear infinite;
+  transition: transform 40s ease-in-out;
+  will-change: transform;
 }
 
 .holo__arc--a { width: 170vmax; height: 170vmax; left: -55vmax; top: -125vmax; }
@@ -172,5 +174,5 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .holo__arc { animation: none; }
+  .holo__arc { animation: none; transition: none; }
 }
