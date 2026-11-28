@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
 </head>
 <body>
   <div class="holo" aria-hidden="true">
@@ -22,27 +23,49 @@
     <span class="holo__grain"></span>
   </div>
 
-  <main class="card">
-    <div class="brand">
-      <img class="brand__mark" src="/cv/assets/jsd-logo.png" alt="JSD" width="1200" height="716">
-      <p class="brand__word">global<b>Design</b></p>
-    </div>
+  <main class="v2">
+    <section class="stage">
+      <div class="pcard" id="pcard">
+        <div class="pcard__brand">
+          <div class="pcard__logo">
+            <img class="pcard__mark" src="/cv/assets/jsd-logo.png" alt="JSD" width="1200" height="716">
+            <p class="pcard__word">global<b>Design</b></p>
+          </div>
+        </div>
+        <button class="pcard__qr" type="button" id="qr" aria-label="Agrandir le QR code"></button>
+        <span class="pcard__sheen" aria-hidden="true"></span>
+      </div>
+      <p class="stage__hint">Scannez le QR code pour m'ajouter à vos contacts<br>Touchez-le pour l'agrandir</p>
+    </section>
 
-    <div class="card__qr" id="qr"></div>
+    <dialog class="zoom" id="zoom" aria-label="QR code agrandi">
+      <form method="dialog">
+        <button class="zoom__qr" id="zoom-qr" aria-label="Fermer"></button>
+      </form>
+    </dialog>
 
-    <h1 class="card__name" id="name"></h1>
+    <section class="panel">
+      <h1 class="panel__name" id="name"></h1>
+      <div class="actions">
+        <button class="btn btn--primary" type="button" id="save">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>
+          Ajouter à mes contacts
+        </button>
+        <button class="btn btn--icon" type="button" id="share" aria-label="Partager" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        </button>
+      </div>
 
-    <button class="btn btn--primary" type="button" id="save">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>
-      Ajouter à mes contacts
-    </button>
+      <h2 class="panel__title">Contact</h2>
+      <ul class="rows" id="rows"></ul>
+      <ul class="tiles" id="tiles"></ul>
 
-    <ul class="links" id="links"></ul>
-
-    <p class="card__foot">
-      <a id="cv" href="/cv/">Voir mon CV</a>
-      <button type="button" id="share" hidden>Partager</button>
-    </p>
+      <a class="btn btn--cv" id="cv" href="/cv/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>
+        Voir mon CV
+        <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </section>
   </main>
 
   <script src="/cv/data.js"></script>

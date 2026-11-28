@@ -1,4 +1,4 @@
-/* V2 : carte physique en verre + panneau d'actions. Hérite de ../style.css. */
+/* Mise en page : carte physique en verre + panneau d'actions. Complète style.css (base commune avec /v1). */
 
 .v2 {
   width: min(100%, 440px);
