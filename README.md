@@ -8,6 +8,8 @@ QR code « ajouter le contact » (vCard), bouton de téléchargement de la fiche
 - `/v1/` : première version, archivée (`v1/index.html`, `v1/card.js`, avec `style.css`).
 - `/v2/` : redirige vers `/`.
 
+Après une modification de `style.css`, `layout.css` ou `card.js`, incrémenter le `?v=` correspondant dans `index.html` (et `v1/index.html` pour `style.css`), sinon les navigateurs peuvent garder l'ancienne version en cache jusqu'à 10 minutes.
+
 Les coordonnées, le logo et le générateur de QR viennent du repo [cv](https://github.com/joevinsirach/cv) (`/cv/data.js`, `/cv/assets/`), servi sur le même domaine : pour changer une coordonnée, modifier `person` dans `data.js` du repo `cv`.
 
 Les chemins `/cv/...` étant absolus, la page ne s'affiche correctement qu'en ligne.
