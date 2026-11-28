@@ -76,7 +76,7 @@ body {
 .card__qr svg { display: block; width: 100%; height: 100%; }
 
 .brand {
-  margin-top: 40px;
+  margin-bottom: 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -133,6 +133,8 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.btn svg.is-filled { fill: currentColor; stroke: none; }
 
 .btn--primary {
   justify-content: center;

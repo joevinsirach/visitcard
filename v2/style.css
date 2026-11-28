@@ -44,8 +44,15 @@
 .pcard.is-tilting { transition: transform .08s linear; }
 
 .pcard__brand {
+  position: relative;
   min-width: 0;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pcard__logo {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -63,7 +70,10 @@
 .pcard__word b { font-weight: 600; }
 
 .pcard__name {
-  margin: auto 0 0;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
   font-size: clamp(10px, 3vw, 14px);
   font-weight: 600;
   letter-spacing: .2em;
