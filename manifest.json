@@ -1,14 +1,19 @@
 {
+  "id": "/visitcard/",
   "short_name": "Joevin SIRACH",
   "name": "Joevin SIRACH · Carte de visite",
+  "description": "Carte de visite de Joevin SIRACH, JSD Global Design.",
+  "lang": "fr",
+  "dir": "ltr",
   "icons": [
     { "src": "/cv/assets/icons/favicon.ico", "sizes": "32x32", "type": "image/x-icon" },
-    { "src": "/cv/assets/icons/logo192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/cv/assets/icons/logo512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/cv/assets/icons/logo192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/cv/assets/icons/logo512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ],
   "start_url": "/visitcard/",
   "scope": "/visitcard/",
   "display": "standalone",
+  "orientation": "portrait",
   "theme_color": "#eef0f7",
   "background_color": "#eef0f7"
 }
