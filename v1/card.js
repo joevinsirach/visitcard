@@ -18,7 +18,7 @@
   const entries = [
     { icon: "phone", label: p.phone, href: `tel:${p.phone.replace(/\s/g, "")}` },
     { icon: "mail", label: p.email, href: `mailto:${p.email}` },
-    ...p.links.map((url) => ({ icon: url.includes("behance") ? "behance" : "web", label: pretty(url), href: url, external: true })),
+    ...p.links.map((url) => ({ icon: url.includes("behance") ? "behance" : "web", label: pretty(url), href: url, external: true, me: true })),
     {
       icon: "pin",
       label: `${p.city}, ${p.country}`,
@@ -31,7 +31,7 @@
   for (const e of entries) {
     const li = document.createElement("li");
     const a = Object.assign(document.createElement("a"), { className: "btn", href: e.href });
-    if (e.external) Object.assign(a, { target: "_blank", rel: "noopener" });
+    if (e.external) Object.assign(a, { target: "_blank", rel: e.me ? "me noopener noreferrer" : "noopener noreferrer" });
     a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"${FILLED.has(e.icon) ? ' class="is-filled"' : ""}><path d="${ICONS[e.icon]}"/></svg>`;
     a.append(e.label);
     li.appendChild(a);
@@ -39,12 +39,24 @@
   }
 
   const share = document.getElementById("share");
-  if (navigator.share) {
-    share.hidden = false;
-    share.addEventListener("click", () =>
-      navigator.share({ title: `${p.name} · ${p.company}`, url: location.href }).catch(() => {})
-    );
-  }
+  share.hidden = false;
+  if (!navigator.share) share.textContent = "Copier le lien";
+  share.addEventListener("click", async () => {
+    const url = p.cardUrl || location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `${p.name} · ${p.company}`, url });
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      share.textContent = "Lien copié";
+      setTimeout(() => { share.textContent = "Copier le lien"; }, 1800);
+    } catch {}
+  });
 
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const rand = (min, max) => min + Math.random() * (max - min);
